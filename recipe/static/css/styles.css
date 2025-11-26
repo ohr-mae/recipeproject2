@@ -1,0 +1,192 @@
+/* ================================
+   全体
+================================ */
+body {
+    background-color: #f7f8fa;
+    font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+    line-height: 1.6;
+}
+
+/* ================================
+   ヘッダー
+================================ */
+.navbar {
+    background: #ffffff;
+    border-bottom: 1px solid #e3e3e3;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    color: #333 !important;
+}
+
+/* ================================
+   コンテンツ全体の幅調整
+================================ */
+.container {
+    max-width: 1080px;
+}
+
+/* ================================
+   カード（レシピ一覧）
+================================ */
+.card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    transition: 0.25s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+
+.card-title {
+    font-weight: bold;
+    color: #333;
+}
+
+.card-text {
+    color: #666;
+}
+
+/* レシピ画像 */
+.card-img-top {
+    height: 200px;
+    object-fit: cover;
+    background: #eee;
+}
+
+/* カテゴリーの色 */
+.text-muted {
+    font-size: 0.9rem;
+    color: #888 !important;
+}
+
+/* ================================
+   ボタンデザイン
+================================ */
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+    border-radius: 6px;
+}
+
+.btn-primary:hover {
+    background-color: #0069d9;
+}
+
+.btn-danger {
+    border-radius: 6px;
+}
+
+.btn-outline-secondary {
+    border-radius: 6px;
+}
+
+/* ================================
+   フォーム
+================================ */
+form input, 
+form textarea, 
+form select {
+    border-radius: 6px !important;
+    border: 1px solid #ccc !important;
+}
+
+form input:focus, 
+form textarea:focus, 
+form select:focus {
+    border-color: #80bdff !important;
+    box-shadow: 0 0 5px rgba(0,123,255,.3) !important;
+}
+
+/* ================================
+   詳細ページ
+================================ */
+.recipe-detail-image {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+}
+
+/* ================================
+   コメント欄
+================================ */
+.comment-box {
+    background: #fff;
+    padding: 15px;
+    margin-bottom: 12px;
+    border: 1px solid #ececec;
+    border-radius: 8px;
+}
+
+.comment-box strong {
+    font-weight: bold;
+    color: #333;
+}
+
+/* ================================
+   フッター
+================================ */
+footer {
+    background: #ffffff;
+    padding: 20px 0;
+    border-top: 1px solid #e3e3e3;
+    text-align: center;
+    color: #666;
+    margin-top: 50px;
+}
+
+/* ================================
+   検索フォーム
+================================ */
+.search-form input {
+    padding: 10px;
+    font-size: 1rem;
+}
+
+/* ================================
+   画像がない場合の背景
+================================ */
+.no-image {
+    width: 100%;
+    height: 200px;
+    background: #ddd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #555;
+    font-size: 1.1rem;
+    border-radius: 8px;
+}
+
+.detail-img {
+    max-height: 400px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 5px;
+    background-color: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* フォーム全体のカード表示 */
+.card form {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* textarea の高さ調整 */
+textarea.form-control {
+    resize: vertical;
+}

@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+{% block title %}レシピ投稿{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="mb-4">{{ form_title }}</h2>
+
+    <div class="card shadow-sm p-4">
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- タイトル -->
+            <div class="mb-3">
+                <label for="id_title" class="form-label">タイトル</label>
+                {% render_field form.title class="form-control" placeholder="例: かんたんカレー" %}
+                {% if form.title.errors %}
+                    <div class="text-danger mt-1">{{ form.title.errors }}</div>
+                {% endif %}
+            </div>
+
+            <!-- カテゴリー -->
+            <div class="mb-3">
+                <label for="id_category" class="form-label">カテゴリー</label>
+                {% render_field form.category class="form-select" %}
+                {% if form.category.errors %}
+                    <div class="text-danger mt-1">{{ form.category.errors }}</div>
+                {% endif %}
+            </div>
+
+            <!-- 材料 -->
+            <div class="mb-3">
+                <label for="id_ingredients" class="form-label">材料</label>
+                {% render_field form.ingredients class="form-control" placeholder="例: 玉ねぎ 1個, にんじん 1本" rows="4" %}
+                {% if form.ingredients.errors %}
+                    <div class="text-danger mt-1">{{ form.ingredients.errors }}</div>
+                {% endif %}
+            </div>
+
+            <!-- 作り方 -->
+            <div class="mb-3">
+                <label for="id_instructions" class="form-label">作り方</label>
+                {% render_field form.instructions class="form-control" placeholder="作り方を詳しく書いてください" rows="6" %}
+                {% if form.instructions.errors %}
+                    <div class="text-danger mt-1">{{ form.instructions.errors }}</div>
+                {% endif %}
+            </div>
+
+            <!-- 画像 -->
+            <div class="mb-3">
+                <label for="id_image" class="form-label">画像 (任意)</label>
+                {% render_field form.image class="form-control" %}
+                {% if form.image.errors %}
+                    <div class="text-danger mt-1">{{ form.image.errors }}</div>
+                {% endif %}
+            </div>
+
+            <!-- 送信ボタン -->
+            <button type="submit" class="btn btn-primary">{{ submit_label }}</button>
+            <a href="{% url 'recipe_list' %}" class="btn btn-secondary ms-2">キャンセル</a>
+
+        </form>
+    </div>
+</div>
+{% endblock %}

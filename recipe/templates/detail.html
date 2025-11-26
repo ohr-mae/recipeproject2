@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ recipe.title }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">{{ recipe.title }}</h1>
+
+    {% if recipe.image %}
+    <img src="{{ recipe.image.url }}" alt="{{ recipe.title }}" class="img-fluid mb-3">
+    {% endif %}
+
+    <p class="lead">{{ recipe.description }}</p>
+    <h5>材料:</h5>
+    <p>{{ recipe.ingredients }}</p>
+    <h5>作り方:</h5>
+    <p>{{ recipe.instructions }}</p>
+
+    <div class="mt-4">
+        <a href="{% url 'recipe_edit' recipe.pk %}" class="btn btn-warning me-2">編集</a>
+
+        <!-- 削除ボタン（モーダル表示） -->
+        <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">
+            削除
+        </button>
+
+        <a href="{% url 'recipe_list' %}" class="btn btn-secondary ms-2">一覧に戻る</a>
+    </div>
+</div>
+
+<!-- 削除確認モーダル -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="deleteModalLabel">削除の確認</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="閉じる"></button>
+      </div>
+      <div class="modal-body">
+        「{{ recipe.title }}」を本当に削除しますか？この操作は元に戻せません。
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">キャンセル</button>
+        <form method="POST" action="{% url 'recipe_delete' recipe.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">削除する</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
