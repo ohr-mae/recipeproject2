@@ -54,7 +54,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-ROOT_URLCONF = 'recipeproject.urls'
+ROOT_URLCONF = 'recipeproject3.urls'
 
 TEMPLATES = [
     {
@@ -74,7 +74,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'recipeproject.wsgi.application'
+WSGI_APPLICATION = 'recipeproject3.wsgi.application'
 
 
 # Database
